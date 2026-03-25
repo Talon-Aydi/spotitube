@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service
 
 @Service
 class LoginService(private val userRepository: UserRepository) {
+
     fun verifyUser(user: User) : Token {
         val token = userRepository.findByUsername(user.user, user.password)
             ?: throw SecurityException()

@@ -27,7 +27,8 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-security:3.4.2")
     implementation("org.springframework.boot:spring-boot-starter-jdbc:3.4.1")
     implementation("com.h2database:h2:2.2.224")
-    implementation("mysql:mysql-connector-java:8.0.28")
+
+    implementation("com.microsoft.sqlserver:mssql-jdbc")
 
     providedRuntime("org.springframework.boot:spring-boot-starter-tomcat")
 

@@ -12,15 +12,15 @@ import org.springframework.transaction.annotation.Transactional
 class PlaylistRepository @Autowired constructor(private val connectionManager: ConnectionManager) {
     fun getPlaylists(token: String): PlaylistResponse {
         val sql = """
-            SELECT p.id, p.name, 
-            IF(u.token = ?, TRUE, FALSE) as is_owner
-            FROM spotitube.playlist p
-            JOIN spotitube.user_token u ON p.owner = u.user_id
+            SELECT p.playlist_id, p.name, 
+            CASE WHEN u.token = ? THEN 1 ELSE 0 END AS is_owner
+            FROM Playlist p
+            JOIN Token u ON p.owner = u.user_id
         """
         return try {
             val playlists = connectionManager.jdbcTemplate.query(sql, { rs, _ ->
                 Playlist(
-                    id = rs.getInt("id"),
+                    id = rs.getInt("playlist_id"),
                     name = rs.getString("name"),
                     owner = rs.getBoolean("is_owner")
                 )
@@ -39,9 +39,9 @@ class PlaylistRepository @Autowired constructor(private val connectionManager: C
     fun deletePlaylist(id: String, token: String): Int {
         val sql = """
                 DELETE p 
-                FROM spotitube.playlist p 
-                INNER JOIN spotitube.user_token u ON p.owner = u.user_id 
-                WHERE u.token = ? AND p.id = ?
+                FROM Playlist p 
+                INNER JOIN Token u ON p.owner = u.user_id 
+                WHERE u.token = ? AND p.playlist_id = ?
             """
         return try {
             connectionManager.jdbcTemplate.update(sql, token, id)
@@ -54,9 +54,9 @@ class PlaylistRepository @Autowired constructor(private val connectionManager: C
     @Transactional
     fun addPlaylist(playlist: Playlist, token: String): Int {
         val sql = """
-                INSERT INTO spotitube.playlist (name, owner)
+                INSERT INTO Playlist (name, owner)
                 SELECT ?, u.user_id
-                FROM spotitube.user_token u
+                FROM Token u
                 WHERE u.token = ?
             """
         return try {
@@ -73,14 +73,14 @@ class PlaylistRepository @Autowired constructor(private val connectionManager: C
     @Transactional
     fun editPlaylist(playlist: Playlist, token: String): Int {
         val sql = """
-                UPDATE spotitube.playlist p
-                SET p.name = ? 
-                WHERE p.id = ?
+                UPDATE Playlist
+                SET name = ? 
+                WHERE playlist_id = ?
             """
         return try {
             connectionManager.jdbcTemplate.update(sql, playlist.name, playlist.id)
         } catch (e: DataAccessException) {
-            println("Error deleting playlist, 0 records changed: ${e.message}")
+            println("Error updating playlist, 0 records changed: ${e.message}")
             throw e
         }
     }
@@ -88,8 +88,8 @@ class PlaylistRepository @Autowired constructor(private val connectionManager: C
     private fun getTotalLengthPlaylist(): Int {
         val sql = """
         SELECT SUM(duration) as TOTAL_COUNT
-        FROM spotitube.track_in_playlist tip 
-        INNER JOIN spotitube.track t ON tip.track_id = t.id
+        FROM Track_In_Playlist tip 
+        INNER JOIN Track t ON tip.track_id = t.track_id
         """
         return try {
             connectionManager.jdbcTemplate.queryForObject(sql, Int::class.java) ?: 0

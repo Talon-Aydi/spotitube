@@ -2,7 +2,6 @@ package asd.technischleerdoel.spotitube.repository
 
 import asd.technischleerdoel.spotitube.model.Token
 import asd.technischleerdoel.spotitube.repository.connection.ConnectionManager
-import org.springframework.dao.EmptyResultDataAccessException
 import org.springframework.stereotype.Repository
 import org.springframework.transaction.annotation.Transactional
 import java.sql.SQLException
@@ -11,21 +10,22 @@ import java.sql.SQLException
 class UserTokenRepository(private val connectionManager: ConnectionManager) {
     @Transactional
     fun fetchToken(userId: String): Token? {
-        val sql = "SELECT ut.token, u.fullname " +
-                "FROM spotitube.user_token ut " +
-                "LEFT JOIN spotitube.user u " +
-                "ON ut.user_id = u.id " +
-                "WHERE user_id = ?"
+        val sql = "SELECT t.token, u.full_name " +
+                "FROM Token t " +
+                "LEFT JOIN [User] u " +
+                "ON t.user_id = u.user_id " +
+                "WHERE t.user_id = ?"
+
         return try {
-            connectionManager.jdbcTemplate.queryForObject(sql, { rs, _ ->
-                rs.getString("token")?.let {
-                    Token(
-                        user = rs.getString("fullname"),
-                        token = rs.getString("token")
-                    )
-                } ?: createTokenForUser(userId)
+            val results = connectionManager.jdbcTemplate.query(sql, { rs, _ ->
+                Token(
+                    user = rs.getString("full_name"),
+                    token = rs.getString("token")
+                )
             }, userId)
-        } catch (e: EmptyResultDataAccessException) {
+
+            return results.firstOrNull() ?: createTokenForUser(userId)
+        } catch (e: Exception) {
             println("Error fetching token: ${e.message}")
             null
         }
@@ -33,9 +33,9 @@ class UserTokenRepository(private val connectionManager: ConnectionManager) {
 
     @Transactional
     fun createTokenForUser(userId: String): Token? {
-        val sql = "INSERT INTO spotitube.user_token (token, user_id)  VALUES (?, ?)"
+        val sql = "INSERT INTO Token (user_id, token)  VALUES (?, ?)"
         return try {
-            connectionManager.jdbcTemplate.update(sql, generateToken(), userId)
+            connectionManager.jdbcTemplate.update(sql,userId, generateToken())
             fetchToken(userId)
         } catch (e: SQLException) {
             println("Error adding token to DB: ${e.message}")
