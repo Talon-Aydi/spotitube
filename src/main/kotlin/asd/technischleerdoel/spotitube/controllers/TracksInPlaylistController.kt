@@ -1,4 +1,4 @@
-package asd.technischleerdoel.spotitube.route
+package asd.technischleerdoel.spotitube.controllers
 
 import asd.technischleerdoel.spotitube.model.Track
 import asd.technischleerdoel.spotitube.model.TrackResponse
@@ -16,17 +16,17 @@ import org.springframework.web.bind.annotation.RestController
 class TracksInPlaylistController(private val tracksInPlaylistService: TracksInPlaylistService) {
 
     @GetMapping
-    fun getTracksInPlaylists(@PathVariable playlistId: String) : TrackResponse {
+    fun getTracksInPlaylists(@PathVariable playlistId: String) : TrackResponse? {
         return tracksInPlaylistService.getTracksOnPlaylist(playlistId)
     }
 
     @PostMapping
-    fun addTracksToPlaylist(@PathVariable playlistId: String, @RequestBody track: Track) : TrackResponse {
+    fun addTracksToPlaylist(@PathVariable playlistId: String, @RequestBody track: Track) : TrackResponse? {
         return tracksInPlaylistService.addTrackToPlaylist(playlistId, track)
     }
 
     @DeleteMapping("/{trackId}")
-    fun deleteTrackFromPlaylist(@PathVariable playlistId: String, @PathVariable trackId: String) : TrackResponse {
+    fun deleteTrackFromPlaylist(@PathVariable playlistId: String, @PathVariable trackId: String) : TrackResponse? {
         return tracksInPlaylistService.deleteTrackFromPlaylist(playlistId, trackId)
     }
 }

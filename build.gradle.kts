@@ -25,10 +25,8 @@ dependencies {
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
     implementation("org.jetbrains.kotlin:kotlin-reflect")
     implementation("org.springframework.boot:spring-boot-starter-security:3.4.2")
-    implementation("org.springframework.boot:spring-boot-starter-jdbc:3.4.1")
-    implementation("com.h2database:h2:2.2.224")
 
-    implementation("com.microsoft.sqlserver:mssql-jdbc")
+    implementation("org.springframework.boot:spring-boot-starter-data-cassandra")
 
     providedRuntime("org.springframework.boot:spring-boot-starter-tomcat")
 

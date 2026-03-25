@@ -6,7 +6,7 @@ import org.springframework.stereotype.Service
 
 @Service
 class TrackService(private val trackRepository: TrackRepository) {
-    fun getTracks(playlistId: String): TrackResponse {
-        return trackRepository.getTracks(playlistId)
+    fun getTracks(playlistId: String): TrackResponse? {
+        return null
     }
 }

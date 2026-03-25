@@ -8,31 +8,19 @@ import java.util.NoSuchElementException
 
 @Service
 class PlaylistService(private val playlistRepository: PlaylistRepository) {
-    fun getPlaylists(token: String): PlaylistResponse {
-        return playlistRepository.getPlaylists(token)
+    fun getPlaylists(token: String): PlaylistResponse? {
+        return null
     }
 
-    fun deletePlaylist(id: String, token: String) : PlaylistResponse {
-        return if (playlistRepository.deletePlaylist(id, token) > 0) {
-            getPlaylists(token)
-        } else {
-            throw NoSuchElementException("Failed to delete playlist")
-        }
+    fun deletePlaylist(id: String, token: String) : PlaylistResponse? {
+        return null
     }
 
-    fun addPlaylist(playlist: Playlist, token: String) : PlaylistResponse {
-        return if (playlistRepository.addPlaylist(playlist, token) > 0) {
-            getPlaylists(token)
-        } else {
-            throw NoSuchElementException("Failed to add playlist")
-        }
+    fun addPlaylist(playlist: Playlist, token: String) : PlaylistResponse? {
+        return null
     }
 
-    fun editPlaylist(playlist: Playlist, token: String) : PlaylistResponse {
-        return if (playlistRepository.editPlaylist(playlist, token) > 0) {
-            getPlaylists(token)
-        } else {
-            throw NoSuchElementException("Failed to edit playlist")
-        }
+    fun editPlaylist(playlist: Playlist, token: String) : PlaylistResponse? {
+        return null
     }
 }

@@ -1,8 +1,7 @@
-package asd.technischleerdoel.spotitube.route
+package asd.technischleerdoel.spotitube.controllers
 
 import asd.technischleerdoel.spotitube.model.Playlist
 import asd.technischleerdoel.spotitube.model.PlaylistResponse
-import asd.technischleerdoel.spotitube.model.Token
 import asd.technischleerdoel.spotitube.service.PlaylistService
 import org.springframework.web.bind.annotation.*
 
@@ -11,22 +10,22 @@ import org.springframework.web.bind.annotation.*
 class PlaylistController(private val playlistService: PlaylistService) {
 
     @GetMapping
-    fun getPlaylists(@RequestParam token: String) : PlaylistResponse {
+    fun getPlaylists(@RequestParam token: String) : PlaylistResponse? {
         return playlistService.getPlaylists(token)
     }
 
     @DeleteMapping("/{playlistId}")
-    fun deletePlaylist(@PathVariable playlistId:String, @RequestParam token:String) : PlaylistResponse {
+    fun deletePlaylist(@PathVariable playlistId:String, @RequestParam token:String) : PlaylistResponse? {
         return playlistService.deletePlaylist(playlistId, token)
     }
 
     @PostMapping
-    fun addPlaylist(@RequestBody playlist: Playlist, @RequestParam token:String) : PlaylistResponse {
+    fun addPlaylist(@RequestBody playlist: Playlist, @RequestParam token:String) : PlaylistResponse? {
         return playlistService.addPlaylist(playlist, token)
     }
 
     @PutMapping("/{playlist}")
-    fun editPlaylist(@RequestBody playlist: Playlist, @RequestParam token:String) : PlaylistResponse {
+    fun editPlaylist(@RequestBody playlist: Playlist, @RequestParam token:String) : PlaylistResponse? {
         return playlistService.editPlaylist(playlist, token)
     }
 }

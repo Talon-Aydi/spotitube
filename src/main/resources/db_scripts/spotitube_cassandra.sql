@@ -2,24 +2,17 @@
 -- =========================================================
 -- KEYSPACE
 -- =========================================================
-CREATE KEYSPACE IF NOT EXISTS store
+CREATE KEYSPACE IF NOT EXISTS spotitubedb
 WITH REPLICATION = {
     'class': 'SimpleStrategy',
     'replication_factor': 1
 };
 
-USE store;
+USE spotitubedb;
 
 -- =========================================================
 -- USERS (query: get user by id / username lookup in app)
 -- =========================================================
-CREATE TABLE user_by_id (
-  user_id int PRIMARY KEY,
-  username text,
-  password text,
-  full_name text
-);
-
 CREATE TABLE user_by_login (
     username text PRIMARY KEY,
     user_id int,
@@ -40,9 +33,9 @@ CREATE TABLE token_by_user (
 -- PLAYLISTS (query: get playlist by id)
 -- =========================================================
 CREATE TABLE playlist_by_id (
-                                playlist_id int PRIMARY KEY,
-                                name text,
-                                owner_id int
+    playlist_id int PRIMARY KEY,
+    name text,
+    owner_id int
 );
 
 -- =========================================================
